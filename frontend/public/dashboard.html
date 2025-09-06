@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitFuel - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2e2d8F0MTR2dGg/r6eY1A7XJ15sF2h1z22Vf0m5q5s5j5b5a5b5k5l5" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#f4f7fb] font-[Inter]">
+    <div class="flex flex-col min-h-screen pb-20 md:pb-0">
+        <header class="bg-white shadow-md p-4 flex justify-between items-center sticky top-0 z-10">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-fire text-2xl text-[#32cd32]"></i>
+                <h1 class="text-xl font-bold text-[#2f4c97]">FitFuel</h1>
+            </div>
+            
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#" id="desktop-nav-home" class="text-gray-500 hover:text-[#2f4c97] font-semibold transition-colors">Home</a>
+                <a href="#" id="desktop-nav-favorites" class="text-gray-500 hover:text-[#2f4c97] font-semibold transition-colors">Favorites</a>
+                <a href="#" id="desktop-nav-diet" class="text-gray-500 hover:text-[#2f4c97] font-semibold transition-colors">My Diet</a>
+                <a href="#" id="desktop-nav-profile" class="text-[#2f4c97] hover:text-[#2f4c97] font-semibold transition-colors">Profile</a>
+                <button id="logout-btn" class="text-sm font-semibold text-[#2f4c97] px-4 py-2 rounded-full border border-[#2f4c97] hover:bg-[#2f4c97] hover:text-white transition-colors">Log Out</button>
+            </nav>
+            
+            <button id="logout-btn-mobile" class="md:hidden text-sm font-semibold text-[#2f4c97] px-4 py-2 rounded-full border border-[#2f4c97] hover:bg-[#2f4c97] hover:text-white transition-colors">Log Out</button>
+
+        </header>
+        
+        <main class="flex-grow p-4 md:p-8">
+            <h2 id="welcome-message" class="text-2xl font-bold text-[#2f4c97] mb-6">Hello, User!</h2>
+            
+            <section id="dashboard-section" class="block">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center justify-center">
+                        <i class="fa-solid fa-fire-flame-curved text-4xl text-[#32cd32] mb-3"></i>
+                        <h3 class="text-lg font-semibold text-gray-700">Daily Calories</h3>
+                        <p id="calorie-count" class="text-4xl font-extrabold text-[#2f4c97] mt-2">2000</p>
+                        <span class="text-sm text-gray-500">kcal remaining</span>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Macro Nutrients</h3>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-600">Protein</span>
+                            <div class="flex items-center space-x-2">
+                                <span id="protein-count" class="font-semibold text-[#2f4c97]">150</span>
+                                <span class="text-sm text-gray-500">g</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="protein-bar" class="bg-[#32cd32] h-2.5 rounded-full" style="width: 75%;"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-4 mb-2">
+                            <span class="text-gray-600">Carbs</span>
+                            <div class="flex items-center space-x-2">
+                                <span id="carbs-count" class="font-semibold text-[#2f4c97]">200</span>
+                                <span class="text-sm text-gray-500">g</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="carbs-bar" class="bg-yellow-500 h-2.5 rounded-full" style="width: 50%;"></div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-4 mb-2">
+                            <span class="text-gray-600">Fats</span>
+                            <div class="flex items-center space-x-2">
+                                <span id="fats-count" class="font-semibold text-[#2f4c97]">60</span>
+                                <span class="text-sm text-gray-500">g</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="fats-bar" class="bg-red-500 h-2.5 rounded-full" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 col-span-1 md:col-span-2 lg:col-span-1">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Weight Progress</h3>
+                        <canvas id="weight-chart"></canvas>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6 col-span-1 md:col-span-2 lg:col-span-3">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Today's Meals</h3>
+                        <ul class="space-y-4" id="meal-list">
+                            <li class="flex items-center justify-between text-gray-700">
+                                <span>Scrambled Eggs</span>
+                                <span class="text-sm text-gray-500">250 kcal</span>
+                            </li>
+                            <li class="flex items-center justify-between text-gray-700">
+                                <span>Chicken Salad</span>
+                                <span class="text-sm text-gray-500">350 kcal</span>
+                            </li>
+                            <li class="flex items-center justify-between text-gray-700">
+                                <span>Chicken Stir-Fry</span>
+                                <span class="text-sm text-gray-500">420 kcal</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="profile-section" class="hidden">
+                <div id="status-banner" class="hidden status-banner">
+                    <span id="banner-message"></span>
+                    <button id="dismiss-btn" class="dismiss-btn">&times;</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center md:col-span-1">
+                        <h3 class="text-xl font-bold text-[#2f4c97] mb-4">Personal Information</h3>
+                        <div class="relative w-32 h-32 mb-4">
+                            <img id="profile-pic" class="w-full h-full rounded-full object-cover border-4 border-[#2f4c97]" src="https://via.placeholder.com/150" alt="Profile Picture">
+                            <input type="file" id="profile-pic-upload" class="hidden">
+                            <button id="change-pic-btn" class="absolute bottom-0 right-0 bg-[#2f4c97] text-white rounded-full p-2"><i class="fa-solid fa-camera"></i></button>
+                        </div>
+                        <div class="w-full space-y-4">
+                            <div>
+                                <label for="full-name" class="block text-sm font-semibold text-gray-600">Full Name</label>
+                                <input type="text" id="full-name" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                            </div>
+                            <div>
+                                <label for="username" class="block text-sm font-semibold text-gray-600">Username</label>
+                                <input type="text" id="username" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-gray-600">Email</label>
+                                <input type="email" id="email" class="w-full mt-1 p-2 border rounded-lg bg-gray-100 cursor-not-allowed" readonly>
+                            </div>
+                            <div class="text-center">
+                                <button id="save-personal-btn" class="bg-[#2f4c97] text-white px-6 py-2 rounded-full font-semibold hover:bg-opacity-80 transition-colors">Save</button>
+                                <button id="cancel-personal-btn" class="text-[#2f4c97] px-6 py-2 rounded-full font-semibold ml-2 hover:bg-gray-200 transition-colors">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 md:col-span-1">
+                        <h3 class="text-xl font-bold text-[#2f4c97] mb-4">Health & Fitness Details</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="age" class="block text-sm font-semibold text-gray-600">Age</label>
+                                <input type="number" id="age" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                            </div>
+                            <div>
+                                <label for="gender" class="block text-sm font-semibold text-gray-600">Gender</label>
+                                <select id="gender" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="height" class="block text-sm font-semibold text-gray-600">Height (cm)</label>
+                                <input type="number" id="height" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                            </div>
+                            <div>
+                                <label for="weight" class="block text-sm font-semibold text-gray-600">Weight (kg)</label>
+                                <input type="number" id="weight" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                            </div>
+                            <div class="col-span-2">
+                                <label for="activity-level" class="block text-sm font-semibold text-gray-600">Activity Level</label>
+                                <select id="activity-level" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                                    <option value="sedentary">Sedentary</option>
+                                    <option value="lightly active">Lightly Active</option>
+                                    <option value="active">Active</option>
+                                    <option value="very active">Very Active</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label for="goal" class="block text-sm font-semibold text-gray-600">Goal</label>
+                                <select id="goal" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                                    <option value="lose weight">Lose Weight</option>
+                                    <option value="maintain">Maintain</option>
+                                    <option value="gain muscle">Gain Muscle</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <button id="save-health-btn" class="bg-[#2f4c97] text-white px-6 py-2 rounded-full font-semibold hover:bg-opacity-80 transition-colors">Save</button>
+                            <button id="cancel-health-btn" class="text-[#2f4c97] px-6 py-2 rounded-full font-semibold ml-2 hover:bg-gray-200 transition-colors">Cancel</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-lg p-6 md:col-span-2">
+                        <h3 class="text-xl font-bold text-[#2f4c97] mb-4">Dietary Preferences</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="dietary-type" class="block text-sm font-semibold text-gray-600">Dietary Type</label>
+                                <select id="dietary-type" class="w-full mt-1 p-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2f4c97]">
+                                    <option value="balanced">Balanced</option>
+                                    <option value="vegetarian">Vegetarian</option>
+                                    <option value="vegan">Vegan</option>
+                                    <option value="keto">Keto</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-600">Allergies</label>
+                                </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-600">Favorite Cuisines</label>
+                                </div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <button id="save-diet-btn" class="bg-[#2f4c97] text-white px-6 py-2 rounded-full font-semibold hover:bg-opacity-80 transition-colors">Save</button>
+                            <button id="cancel-diet-btn" class="text-[#2f4c97] px-6 py-2 rounded-full font-semibold ml-2 hover:bg-gray-200 transition-colors">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-[#2f4c97] mb-4">Progress & Statistics</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">BMI:</span>
+                                <span id="bmi-value" class="text-[#2f4c97] font-bold">--</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-gray-700">Daily Calorie Target:</span>
+                                <span id="calorie-target-value" class="text-[#2f4c97] font-bold">-- kcal</span>
+                            </div>
+                            <div class="w-full h-48">
+                                <canvas id="progress-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl shadow-lg p-6">
+                        <h3 class="text-xl font-bold text-[#2f4c97] mb-4">Account Settings</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <button id="change-password-btn" class="text-[#2f4c97] px-4 py-2 rounded-full border border-[#2f4c97] hover:bg-[#2f4c97] hover:text-white transition-colors w-full">Change Password</button>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <button id="delete-account-btn" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-700 transition-colors w-full">Delete Account</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-xl p-4 flex justify-around items-center md:hidden">
+            <a href="#" id="mobile-nav-home" class="flex flex-col items-center text-[#2f4c97] hover:text-[#32cd32]">
+                <i class="fa-solid fa-house text-xl"></i>
+                <span class="text-xs mt-1">Home</span>
+            </a>
+            <a href="#" id="mobile-nav-favorites" class="flex flex-col items-center text-gray-500 hover:text-[#32cd32]">
+                <i class="fa-solid fa-heart text-xl"></i>
+                <span class="text-xs mt-1">Favorites</span>
+            </a>
+            <a href="#" id="mobile-nav-diet" class="flex flex-col items-center text-gray-500 hover:text-[#32cd32]">
+                <i class="fa-solid fa-bowl-rice text-xl"></i>
+                <span class="text-xs mt-1">My Diet</span>
+            </a>
+            <a href="#" id="mobile-nav-profile" class="flex flex-col items-center text-gray-500 hover:text-[#32cd32]">
+                <i class="fa-solid fa-user-circle text-xl"></i>
+                <span class="text-xs mt-1">Profile</span>
+            </a>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+    <script src="/js/profile.js"></script>
+
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            fetch('/api/logout', {
+                method: 'POST',
+                credentials: 'include'
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(data.message);
+                window.location.href = '/'; // back to login page
+            })
+            .catch(err => console.error('Logout error:', err));
+        });
+    </script>
+</body>
+</html>

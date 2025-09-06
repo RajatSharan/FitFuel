@@ -1,0 +1,378 @@
+/* Global and Utility Styles */
+:root {
+  --primary-color: #2f4c97;
+  --secondary-color: #f0f4f9;
+  --success-color: #32cd32;
+  --error-color: #dc2626;
+  --text-color: #333;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Updated styles for the status banner */
+/* Styles for the status banner */
+.status-banner {
+    display: flex; /* Use flexbox for alignment */
+    justify-content: space-between; /* Space out the text and the button */
+    align-items: center; /* Center them vertically */
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    background-color: #f8d7da; /* Light red background for an error message */
+    color: #721c24; /* Dark red text color */
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Styles for the dismiss button */
+.status-banner #dismiss-btn {
+    background: none;
+    border: 1px solid #721c24;
+    color: #721c24;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background-color 0.2s;
+}
+
+.status-banner #dismiss-btn:hover {
+    background-color: #f5c6cb;
+}
+
+.dismiss-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dismiss-btn:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+.error-message {
+    color: #ef4444; /* Tailwind red-500 */
+    font-size: 0.875rem; /* Tailwind text-sm */
+    margin-top: 0.25rem;
+    margin-left: 1rem;
+}
+
+.invalid {
+    border-color: #ef4444; /* Tailwind red-500 */
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5); /* Tailwind red-500 with alpha */
+}
+
+/* Other general styles (from original file) */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.card {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 2rem;
+  color: var(--primary-color);
+  margin: 0;
+}
+
+.card-subtitle {
+  font-size: 1rem;
+  color: #888;
+  margin-top: 5px;
+}
+
+/* Form element styles */
+input[type="text"],
+input[type="password"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="email"]:focus {
+  border-color: var(--primary-color);
+  outline: none;
+}
+
+button[type="submit"] {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+  background-color: #32cd32;
+}
+
+.link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin: 10px 0 0;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+}
+
+.bottom-nav .nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.bottom-nav .nav-item i {
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.bottom-nav .nav-item.active {
+  color: var(--primary-color);
+}
+
+input.invalid + .error-message {
+    display: block;
+}
+
+/* Dashboard-specific styles */
+.dashboard-container {
+    padding: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: var(--primary-color);
+}
+
+.logout-btn {
+    background-color: #fff;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.summary-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    margin-bottom: 20px;
+}
+
+.summary-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.summary-card h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #888;
+    margin: 0;
+}
+
+.daily-calories-value {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 10px 0 0;
+}
+
+.macro-chart {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.macro-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.macro-item span {
+    width: 60px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.macro-bar-container {
+    flex-grow: 1;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.macro-bar {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.protein .macro-bar { background-color: var(--success-color); }
+.carbs .macro-bar { background-color: gold; }
+.fats .macro-bar { background-color: var(--error-color); }
+
+.weight-progress-chart {
+    height: 200px; /* Example fixed height for a chart */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ccc;
+}
+
+.meals-list {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.meals-list h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.meal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.meal-item:last-child {
+    border-bottom: none;
+}
+
+.meal-item span {
+    font-size: 1rem;
+}
+
+.meal-calories {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  /* Hides the bottom nav on desktop views */
+  .bottom-nav {
+      display: flex;
+  }
+  
+  /* Stacks the summary cards vertically on smaller screens */
+  .summary-grid {
+      grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Hides the bottom nav on mobile views */
+  .bottom-nav {
+      display: none;
+  }
+  
+  /* Creates a more spaced-out layout for the dashboard on desktop */
+  .dashboard-container {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      grid-template-areas:
+          "calories macros weight"
+          "meals meals meals";
+  }
+  
+  .daily-calories-card { grid-area: calories; }
+  .macro-nutrients-card { grid-area: macros; }
+  .weight-progress-card { grid-area: weight; }
+  .meals-list { 
+      grid-area: meals;
+      /* Ensure the meals section is always visible on desktop */
+      display: block !important; 
+  }
+}
